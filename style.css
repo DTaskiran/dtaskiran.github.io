@@ -23,6 +23,18 @@ body {
     margin: 15px auto;
 }
 
+.skipper-intro,
+.skipper-title {
+    display: flex;
+    align-items: center;
+    gap: 0.65em;
+}
+
+.skipper-intro img,
+.skipper-title img {
+    flex-shrink: 0;
+}
+
 a {
     color: var(--blue-accent);
     text-decoration: none;
