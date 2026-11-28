@@ -17,78 +17,59 @@
             </h1>
             <p>
                 <strong>Mark and skip sponsor reads in Safari.</strong><br>
-                Skipper highlights likely sponsor reads in amber and creator self-promotion in green.
-                Choose what to skip automatically or use the markers to decide as you watch.
+                Skipper detects sponsor reads and creator self-promotion in YouTube videos.
+                It can automatically skip those segments, or allow you to skip them manually.
             </p>
             <p>
-                Skipper analyzes English captions and, on supported devices, can transcribe audio on-device.
-                It works with recorded YouTube videos on iPhone, iPad, and Mac.
+                Skipper works by analyzing video captions on-device.
+                It works with YouTube videos in Safari on iPhone, iPad, and Mac.
             </p>
             <!-- Replace this placeholder with the App Store badge and public listing link at launch. -->
-            <p id="app-store"><strong>Coming to the App Store</strong></p>
+            <p id="app-store"><strong>Coming soon to the App Store</strong></p>
             <nav aria-label="Skipper page links">
-                <p><a href="#support">Support</a> / <a href="#privacy">Privacy Policy</a> / <a href="/">Diyar Taskiran</a></p>
+                <p><a href="/">about me.</a></p>
             </nav>
         </header>
 
         <section id="support" aria-labelledby="support-heading">
-            <h2 id="support-heading">Support</h2>
-            <p>Skipper requires iOS 26, iPadOS 26, or macOS 26 or later. The Mac version requires Apple silicon.</p>
-            <h3>Set up Skipper</h3>
+            <h2 id="support-heading">Set up Skipper</h2>
             <ol>
+                <li>Download and install Skipper from the App Store.</li>
                 <li>On iPhone or iPad, go to <strong>Settings → Apps → Safari → Extensions</strong> and enable Skipper. On Mac, enable it in <strong>Safari → Settings → Extensions</strong>.</li>
-                <li>Open a recorded YouTube video in Safari. If Safari asks, allow Skipper to access YouTube.</li>
-                <li>Open Skipper in the video player to choose which segments to skip automatically and adjust jump timing.</li>
+                <li>Open a YouTube video in Safari. If Safari asks, allow Skipper to access YouTube.</li>
             </ol>
-            <h3>Replay a skipped segment</h3>
-            <p>Tap <strong>Undo</strong> or seek back to the segment. You can watch it or tap <strong>Skip</strong> to jump ahead again.</p>
             <h3>Troubleshoot a scan</h3>
             <ul>
                 <li>If Skipper is missing, check <strong>Skipper enabled</strong> in Safari’s extension panel and make sure Safari allows it to run on YouTube. Reload the video after changing access.</li>
                 <li>If a scan stalls, try turning off <strong>Hardware acceleration</strong> in Skipper’s Safari panel, then choose <strong>Rescan</strong>.</li>
-                <li>Videos without usable English captions can take longer to scan. Apple may need to download an English speech asset the first time it is used.</li>
+                <li>Videos without usable English captions can take longer to scan, and work by using the on-device transcription feature of your device.</li>
             </ul>
-            <p>For help, email <a href="mailto:mail@diyar.ch?subject=Skipper%20support">mail@diyar.ch</a>. If you report a playback issue, include your device, OS version, Skipper version, video link, and approximate timestamp.</p>
         </section>
 
         <section id="privacy" aria-labelledby="privacy-heading">
             <h2 id="privacy-heading">Privacy Policy</h2>
-            <p>Effective <time datetime="2026-11-28">28 November 2026</time>. Published by Diyar Taskiran.</p>
 
             <h3>What Skipper accesses</h3>
-            <p>
-                With Safari permission on YouTube, Skipper reads the current video’s identifier, playback state, and available captions to mark its timeline and skip selected segments.
-                Skipper has no separate account and does not use advertising, analytics, or tracking SDKs.
-            </p>
+            <ul>
+                <li> Skipper reads the current YouTube video’s identifier, playback state, and captions.</li>
+                <li> Skipper has no accounts and does not use advertising, analytics, or tracking SDKs.</li>
+                <li> Skipper does not collect or share any personal information or tracking data.</li>
+                <li> Everything is processed on your device, no data is ever sent to a Skipper server.</li>
+            </ul>
 
             <h3>On-device processing and network requests</h3>
             <p>
-                Skipper uses available English captions first. When usable captions are unavailable on a supported device, it can temporarily retrieve audio from YouTube for Apple’s on-device speech recognition.
-                It may also retrieve audio to find a pause in speech near a skip point. Apple may download an English speech asset to your device.
+                Skipper uses the available English captions of the video. When captions are unavailable, Skipper uses Apple’s on-device speech recognition.
                 Skipper processes audio, captions, and scan results on your device without sending them to a Skipper server.
-            </p>
-            <p>
-                Caption requests can use your Safari session with YouTube. Separate audio requests can include the video identifier and a YouTube visitor token and do not use Safari’s YouTube cookies.
-                YouTube and its delivery services receive the requests and normal connection details, including your IP address.
-                See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a> for how those services handle data.
             </p>
 
             <h3>Local storage and retention</h3>
             <p>
-                Safari stores your Skipper settings. In regular tabs, Skipper can keep captions, detected ranges, and scan progress in a limited local cache.
-                Cache entries expire after 14 days and are removed during later cache activity. Storage limits can remove them sooner. Private tabs do not use this persistent scan cache.
-            </p>
-            <p>
-                Transcription and skip timing can create temporary audio and job files, including in private tabs.
-                Skipper clears these files when it releases the job and removes stale files during later processing after an interruption.
+                Safari stores your Skipper settings. Skipper can keep captions, detected ranges, and scan progress in a limited local cache.
+                Cache entries expire after 14 days and are removed during later cache activity.
             </p>
 
-            <h3>Your choices and contact</h3>
-            <p>You can turn off Skipper in Safari’s extension panel, revoke its access to YouTube in Safari settings, or remove the app and its extension.</p>
-            <p>
-                For privacy questions or help with deletion, email <a href="mailto:mail@diyar.ch?subject=Skipper%20privacy">mail@diyar.ch</a>.
-                If you contact me, I use the information you send to respond to your request.
-            </p>
+
         </section>
     </main>
 </body>
