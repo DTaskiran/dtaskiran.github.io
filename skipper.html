@@ -6,7 +6,318 @@
     <title>Skipper for YouTube | Diyar Taskiran</title>
     <meta name="description" content="Mark and skip sponsor reads and creator self-promotion in YouTube videos you watch in Safari. Find setup help and Skipper's privacy policy.">
     <link rel="canonical" href="https://diyar.ch/skipper.html">
+
+    <!-- Apple Smart App Banner (iOS / iPadOS Safari) -->
+    <meta name="apple-itunes-app" content="app-id=6840305180">
+
+    <!-- Open Graph / Social Previews (upload skipper-og.png next to skipper.html) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Skipper for YouTube">
+    <meta property="og:url" content="https://diyar.ch/skipper.html">
+    <meta property="og:title" content="Skipper for YouTube — Skip Sponsor Reads in Safari">
+    <meta property="og:description" content="On-device AI marks and skips YouTube sponsor reads and self-promotion in Safari on iPhone, iPad, and Mac. Works on brand-new videos with zero tracking.">
+    <meta property="og:image" content="https://diyar.ch/assets/skipper-og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Skipper for YouTube in Safari showing amber sponsor markers and a Skip sponsor button on a video timeline">
+
+    <!-- X / Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Skipper for YouTube — Skip Sponsor Reads in Safari">
+    <meta name="twitter:description" content="On-device AI marks and skips YouTube sponsor reads and self-promotion in Safari on iPhone, iPad, and Mac. Works on brand-new videos with zero tracking.">
+    <meta name="twitter:image" content="https://diyar.ch/assets/skipper-og.png">
+
     <link rel="stylesheet" href="style.css?v=2">
+    <style>
+        .skipper-demo-wrap {
+            margin: 1.75rem 0 2.25rem;
+        }
+        .skipper-player {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 74% 34%, rgba(235, 200, 145, 0.55) 0 11%, rgba(235, 200, 145, 0) 11.5%),
+                linear-gradient(180deg, #272c2a 0%, #4e4938 45%, #2b3c3c 72%, #131c1e 100%);
+            background-image: url("assets/skipper-ridge.jpg"),
+                radial-gradient(circle at 74% 34%, rgba(235, 200, 145, 0.55) 0 11%, rgba(235, 200, 145, 0) 11.5%),
+                linear-gradient(180deg, #272c2a 0%, #4e4938 45%, #2b3c3c 72%, #131c1e 100%);
+            background-size: cover;
+            background-position: center 42%;
+            aspect-ratio: 16 / 9;
+            color: #f5f5f7;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .skipper-player::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(10, 12, 16, 0) 0%, rgba(10, 12, 16, 0.12) 55%, rgba(10, 12, 16, 0.90) 100%);
+            pointer-events: none;
+        }
+        .skipper-fade-flash {
+            position: absolute;
+            inset: 0;
+            background: rgba(12, 14, 18, 0.55);
+            opacity: 0;
+            transition: opacity 0.22s ease;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .skipper-fade-flash.active {
+            opacity: 1;
+        }
+        .skipper-top-bar {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 12px 14px;
+            font-size: 12px;
+        }
+        .skipper-demo-btn {
+            appearance: none;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(14, 16, 22, 0.68);
+            color: rgba(255, 255, 255, 0.9);
+            border-radius: 999px;
+            padding: 5px 11px;
+            font: inherit;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .skipper-demo-btn:hover {
+            background: rgba(255, 255, 255, 0.16);
+        }
+        .skipper-caption {
+            position: absolute;
+            left: 50%;
+            bottom: 66px;
+            transform: translateX(-50%);
+            z-index: 3;
+            max-width: min(86%, 460px);
+            padding: 6px 12px;
+            border-radius: 7px;
+            background: rgba(12, 13, 16, 0.78);
+            font-size: clamp(11px, 2.1vw, 13.5px);
+            line-height: 1.38;
+            text-align: center;
+            color: #f4f4f6;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+            border: 1px solid transparent;
+        }
+        .skipper-caption.sponsor {
+            border-color: rgba(255, 172, 70, 0.65);
+            color: #ffe3bc;
+        }
+        .skipper-manual-btn {
+            position: absolute;
+            right: 14px;
+            bottom: 66px;
+            z-index: 4;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            min-height: 36px;
+            padding: 0 16px 0 12px;
+            border: 0;
+            border-radius: 999px;
+            background: #fafafa;
+            color: #161616;
+            box-shadow: inset 0 0 0 4px #ffac46, 0 4px 14px rgba(0, 0, 0, 0.35);
+            font: 600 13px/1 system-ui, sans-serif;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(6px);
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        .skipper-manual-btn.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .skipper-manual-btn:hover {
+            background: #eeeeee;
+        }
+        .skipper-controls {
+            position: absolute;
+            left: 14px;
+            right: 14px;
+            bottom: 12px;
+            z-index: 3;
+        }
+        .skipper-arc-svg {
+            display: block;
+            width: 100%;
+            height: 22px;
+            margin-bottom: -4px;
+            overflow: visible;
+            pointer-events: none;
+        }
+        .skipper-arc-path {
+            fill: none;
+            stroke: #ffbc66;
+            stroke-width: 2;
+            stroke-dasharray: 5 4;
+            stroke-linecap: round;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+        .skipper-arc-path.visible {
+            opacity: 0.95;
+        }
+        .skipper-track {
+            position: relative;
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.28);
+            cursor: pointer;
+        }
+        .skipper-watched {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            border-radius: 999px 0 0 999px;
+            background: #f5294d;
+            width: 20%;
+        }
+        .skipper-seg {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+        }
+        .skipper-seg.sponsor {
+            left: 28.33%;
+            width: 23.33%;
+            background: #ffac46;
+        }
+        .skipper-seg.promo {
+            left: 70%;
+            width: 11.67%;
+            background: #58dc9b;
+        }
+        .skipper-knob {
+            position: absolute;
+            top: 50%;
+            left: 20%;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: #ffffff;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+        }
+        .skipper-bottom-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 10px;
+            font-size: 12.5px;
+            min-height: 28px;
+        }
+        .skipper-meta-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: rgba(255, 255, 255, 0.88);
+            font-variant-numeric: tabular-nums;
+        }
+        .skipper-legend {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 11.5px;
+            color: rgba(255, 255, 255, 0.72);
+        }
+        .skipper-legend span {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .skipper-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .skipper-toast {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 7px 4px 10px;
+            border-radius: 8px;
+            background: rgba(26, 28, 34, 0.94);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 12px;
+            opacity: 0;
+            transform: translateY(4px);
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        .skipper-toast.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .skipper-undo-btn {
+            appearance: none;
+            border: 0;
+            border-left: 1px solid rgba(255, 255, 255, 0.2);
+            background: transparent;
+            color: #ffffff;
+            font: 600 12px/1 system-ui, sans-serif;
+            padding: 2px 4px 2px 9px;
+            cursor: pointer;
+        }
+        .skipper-undo-btn:hover {
+            text-decoration: underline;
+        }
+        .skipper-demo-caption {
+            margin-top: 0.6rem;
+            font-size: 0.88rem;
+            opacity: 0.78;
+        }
+        .skipper-faq details {
+            border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+            padding: 0.75rem 0;
+        }
+        .skipper-faq summary {
+            cursor: pointer;
+            font-weight: 600;
+            list-style: none;
+        }
+        .skipper-faq summary::-webkit-details-marker {
+            display: none;
+        }
+        .skipper-faq summary::before {
+            content: "+";
+            display: inline-block;
+            width: 1.2em;
+            font-weight: 700;
+            opacity: 0.65;
+        }
+        .skipper-faq details[open] summary::before {
+            content: "−";
+        }
+        .skipper-faq details p {
+            margin: 0.55rem 0 0.15rem 1.2em;
+        }
+        @media (max-width: 520px) {
+            .skipper-legend { display: none; }
+            .skipper-caption { bottom: 60px; max-width: 92%; }
+        }
+    </style>
 </head>
 <body>
     <main id="maincontent" style="margin-top: 70px">
@@ -24,12 +335,110 @@
                 Skipper works by analyzing video captions on-device.
                 It works with YouTube videos in Safari on iPhone, iPad, and Mac.
             </p>
-            <!-- Replace this placeholder with the App Store badge and public listing link at launch. -->
-            <p id="app-store"><strong>Coming soon to the App Store</strong></p>
+            <p id="app-store" style="margin: 1.25rem 0">
+                <a href="https://apps.apple.com/us/app/skipper-for-youtube/id6840305180" style="display: inline-block">
+                    <img src="app-store-badge.svg" width="120" height="40" style="display: block; width: auto" alt="Download Skipper on the App Store">
+                </a>
+            </p>
             <nav aria-label="Skipper page links">
-                <p><a href="/">about me.</a></p>
+                <p><a href="#faq">faq</a> / <a href="#support">setup</a> / <a href="#privacy">privacy</a> / <a href="/">about me.</a></p>
             </nav>
         </header>
+
+        <section id="demo" class="skipper-demo-wrap" aria-label="Interactive demo of Skipper skipping a sponsor read">
+            <div class="skipper-player" id="skipper-demo-player">
+                <div class="skipper-fade-flash" id="demo-fade"></div>
+                <div class="skipper-top-bar">
+                    <button type="button" class="skipper-demo-btn" id="demo-toggle">Pause</button>
+                </div>
+
+                <div class="skipper-caption" id="demo-caption" aria-live="off">
+                    “…and as the ridge opens up above the tree line, you can see the whole valley.”
+                </div>
+
+                <button type="button" class="skipper-manual-btn" id="demo-manual-skip">
+                    <span aria-hidden="true">›|</span>
+                    <span>Skip sponsor</span>
+                </button>
+
+                <div class="skipper-controls">
+                    <svg class="skipper-arc-svg" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true">
+                        <path class="skipper-arc-path" id="demo-arc" d="M 28.5 21 Q 40 2 51.5 20" />
+                    </svg>
+                    <div class="skipper-track" id="demo-track" title="Click timeline to seek">
+                        <div class="skipper-watched" id="demo-watched"></div>
+                        <div class="skipper-seg sponsor" title="Detected sponsor read (0:34–1:02)"></div>
+                        <div class="skipper-seg promo" title="Detected self-promotion (1:24–1:38)"></div>
+                        <div class="skipper-knob" id="demo-knob"></div>
+                    </div>
+                    <div class="skipper-bottom-row">
+                        <div class="skipper-meta-left">
+                            <span id="demo-time">0:24 / 2:00</span>
+                            <span class="skipper-legend">
+                                <span><i class="skipper-dot" style="background:#ffac46"></i>Sponsor</span>
+                                <span><i class="skipper-dot" style="background:#58dc9b"></i>Self-promo</span>
+                            </span>
+                        </div>
+                        <div class="skipper-toast" id="demo-toast">
+                            <span>Skipped sponsor</span>
+                            <button type="button" class="skipper-undo-btn" id="demo-undo">Undo</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="skipper-demo-caption">
+                Interactive mock preview of the extension (simulating a YouTube video).
+            </p>
+        </section>
+
+        <section id="faq" class="skipper-faq" aria-labelledby="faq-heading">
+            <h2 id="faq-heading">Frequently Asked Questions</h2>
+
+            <details open>
+                <summary>How is Skipper different from crowdsourced extensions like SponsorBlock?</summary>
+                <p>Crowdsourced tools wait for someone else to watch a video and submit timestamps — and query a third-party server for every video you open. Skipper runs a compact machine-learning model directly on your device, so it works immediately on brand-new uploads and smaller channels without sending your watch history anywhere.</p>
+            </details>
+
+            <details>
+                <summary>Does Skipper block YouTube’s own pre-roll or mid-roll ads?</summary>
+                <p>No. Skipper is built specifically for <em>in-video</em> sponsor reads and creator self-promotion spoken inside the video itself. It automatically pauses during YouTube’s own ads and pairs cleanly with YouTube Premium or a Safari content blocker.</p>
+            </details>
+
+            <details>
+                <summary>Does it work in the YouTube iPhone or iPad app?</summary>
+                <p>No — Apple only supports extensions inside Safari. To use Skipper on iPhone or iPad, watch YouTube in Safari (if iOS keeps redirecting YouTube links into the native app, you can remove the YouTube app or use a Safari redirect extension).</p>
+            </details>
+
+            <details>
+                <summary>Does it work on videos without captions?</summary>
+                <p>Yes, on supported devices. Skipper uses English YouTube captions first because they scan almost instantly. When usable captions are missing, Skipper can temporarily fetch audio and transcribe it locally using Apple’s on-device speech recognition.</p>
+            </details>
+
+            <details>
+                <summary>Which languages and video types are supported?</summary>
+                <p>Skipper currently detects sponsor reads and self-promotion in English-language prerecorded YouTube videos (including completed Premieres). It stays out of the way on live streams and scheduled or ongoing Premieres.</p>
+            </details>
+
+            <details>
+                <summary>How does Skipper avoid cutting mid-sentence?</summary>
+                <p>Skipper’s Default jump timing uses Apple Sound Analysis and local audio levels to snap cuts to natural pauses in speech so transitions feel smooth rather than jarring.</p>
+            </details>
+
+            <details>
+                <summary>What if Skipper skips something I actually wanted to watch?</summary>
+                <p>Tap <strong>Undo</strong> on the brief on-screen toast or scrub back into the segment. Skipper won’t auto-skip that segment again while you replay it, and shows a manual <strong>Skip sponsor</strong> button in case you want to jump ahead afterward.</p>
+            </details>
+
+            <details>
+                <summary>Is there a subscription or account? Which devices are included?</summary>
+                <p>No subscription and no account. Skipper is a one-time Universal Purchase that covers iPhone, iPad, and Mac.</p>
+            </details>
+
+            <details>
+                <summary>Does any of my watch history or audio leave my device?</summary>
+                <p>Never! There is no Skipper backend, no analytics, and no tracking. All transcript scoring, speech recognition, and cut timing happen locally on your device. See the <a href="#privacy">Privacy Policy</a> below for full details.</p>
+            </details>
+        </section>
 
         <section id="support" aria-labelledby="support-heading">
             <h2 id="support-heading">Set up Skipper</h2>
@@ -68,9 +477,143 @@
                 Safari stores your Skipper settings. Skipper can keep captions, detected ranges, and scan progress in a limited local cache.
                 Cache entries expire after 14 days and are removed during later cache activity.
             </p>
-
-
         </section>
+
+        <footer>
+            <p><small>Apple, the Apple logo, iPhone, iPad, Mac, and Safari are trademarks of Apple Inc. App Store is a service mark of Apple Inc.</small></p>
+        </footer>
     </main>
+
+    <script>
+    (function () {
+        const DURATION = 120;
+        const LOOP_START = 24;
+        const SPONSOR_START = 34;
+        const SPONSOR_END = 62;
+        const LOOP_END = 76;
+
+        const watched = document.getElementById("demo-watched");
+        const knob = document.getElementById("demo-knob");
+        const timeEl = document.getElementById("demo-time");
+        const captionEl = document.getElementById("demo-caption");
+        const toastEl = document.getElementById("demo-toast");
+        const undoBtn = document.getElementById("demo-undo");
+        const manualBtn = document.getElementById("demo-manual-skip");
+        const arcEl = document.getElementById("demo-arc");
+        const fadeEl = document.getElementById("demo-fade");
+        const toggleBtn = document.getElementById("demo-toggle");
+        const trackEl = document.getElementById("demo-track");
+
+        let t = LOOP_START;
+        let playing = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let replayingSponsor = false;
+        let toastUntil = 0;
+        let arcUntil = 0;
+        let lastFrame = performance.now();
+
+        if (!playing) {
+            t = SPONSOR_END;
+            toggleBtn.textContent = "Play demo";
+            toastEl.classList.add("visible");
+            arcEl.classList.add("visible");
+        }
+
+        function fmt(sec) {
+            const s = Math.max(0, Math.floor(sec));
+            const m = Math.floor(s / 60);
+            const r = s % 60;
+            return m + ":" + (r < 10 ? "0" : "") + r;
+        }
+
+        function triggerSkip(now) {
+            fadeEl.classList.add("active");
+            setTimeout(() => fadeEl.classList.remove("active"), 220);
+            t = SPONSOR_END;
+            replayingSponsor = false;
+            toastUntil = now + 4800;
+            arcUntil = now + 2600;
+        }
+
+        function render(now) {
+            const pct = Math.max(0, Math.min(100, (t / DURATION) * 100));
+            watched.style.width = pct + "%";
+            knob.style.left = pct + "%";
+            timeEl.textContent = fmt(t) + " / 2:00";
+
+            const inSponsor = t >= SPONSOR_START && t < SPONSOR_END;
+            if (inSponsor) {
+                captionEl.textContent = "“Today’s walk is sponsored by OutDoorGear Company — use code ADVERT for 20% off…”";
+                captionEl.classList.add("sponsor");
+            } else if (t < SPONSOR_START) {
+                captionEl.textContent = "“…and as the ridge opens up above the tree line, you can see the whole valley.”";
+                captionEl.classList.remove("sponsor");
+            } else {
+                captionEl.textContent = "“…the warm light hits the lake just before sunset, making the climb worth it.”";
+                captionEl.classList.remove("sponsor");
+            }
+
+            manualBtn.classList.toggle("visible", inSponsor && replayingSponsor);
+            if (playing) {
+                toastEl.classList.toggle("visible", now < toastUntil && !inSponsor);
+                // arcEl.classList.toggle("visible", now < arcUntil);
+            }
+        }
+
+        function tick(now) {
+            const dt = Math.min(0.1, (now - lastFrame) / 1000);
+            lastFrame = now;
+            if (playing) {
+                t += dt * 2.2;
+                if (!replayingSponsor && t >= SPONSOR_START && t < SPONSOR_END) {
+                    triggerSkip(now);
+                }
+                if (t >= LOOP_END) {
+                    t = LOOP_START;
+                    replayingSponsor = false;
+                    toastUntil = 0;
+                    arcUntil = 0;
+                }
+                render(now);
+            }
+            requestAnimationFrame(tick);
+        }
+
+        undoBtn.addEventListener("click", () => {
+            replayingSponsor = true;
+            t = SPONSOR_START + 1.5;
+            toastUntil = 0;
+            arcUntil = 0;
+            toastEl.classList.remove("visible");
+            arcEl.classList.remove("visible");
+            if (!playing) {
+                playing = true;
+                toggleBtn.textContent = "Pause";
+            }
+            render(performance.now());
+        });
+
+        manualBtn.addEventListener("click", () => {
+            triggerSkip(performance.now());
+            render(performance.now());
+        });
+
+        toggleBtn.addEventListener("click", () => {
+            playing = !playing;
+            toggleBtn.textContent = playing ? "Pause" : "Play demo";
+            lastFrame = performance.now();
+        });
+
+        trackEl.addEventListener("click", (e) => {
+            const rect = trackEl.getBoundingClientRect();
+            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            t = ratio * DURATION;
+            replayingSponsor = t >= SPONSOR_START && t < SPONSOR_END;
+            render(performance.now());
+        });
+
+        render(performance.now());
+        requestAnimationFrame(tick);
+    })();
+    </script>
 </body>
 </html>
